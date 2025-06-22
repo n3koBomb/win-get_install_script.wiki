@@ -211,7 +211,7 @@ sequenceDiagram
         Menu Section->>Menu Section: Display error (echo)
         Menu Section->>Menu Section: Wait for pause (pause)
         Menu Section->>Welcome Section: Jump back to :welcome (goto welcome)
-        Note over Welcome Section: Redisplay ASCII art and menu...
+        Note over Welcome Section: Redisplay ASCII art and menu
     end
 
 ```
