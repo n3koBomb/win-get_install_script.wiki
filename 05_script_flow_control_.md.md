@@ -188,30 +188,31 @@ Let's visualize the flow controlled by `if` and `goto` using the main menu as an
 sequenceDiagram
     participant User
     participant Script
-    participant Menu Section
-    participant WinGet Section
-    participant Stop Section
-    participant Welcome Section
+    participant MenuSection
+    participant WinGetSection
+    participant StopSection
+    participant WelcomeSection
 
-    Script->>Menu Section: Jump to :sR
-    Menu Section->>User: Display menu (echo)
-    Menu Section->>Script: Wait for input (choice)
+    Script->>MenuSection: Jump to :sR
+    MenuSection->>User: Display menu (echo)
+    MenuSection->>Script: Wait for input (choice)
     User->>Script: Provide input (press a key)
-    Script->>Menu Section: choice sets errorlevel/option
-    Menu Section->>Menu Section: Evaluate if %option% == ... (Decision)
+    Script->>MenuSection: choice sets errorlevel/option
+    MenuSection->>MenuSection: Evaluate if %option% == ... (Decision)
+
     alt option == 1 or 2
-        Menu Section->>WinGet Section: Jump to :winget (goto winget)
-        Note over WinGet Section: Perform WinGet task...
-        WinGet Section->>Script: Task complete / Check errorlevel / More goto
-    alt option == 6
-        Menu Section->>Stop Section: Jump to :stop (goto stop)
-        Note over Stop Section: Display exit message...
-        Stop Section->>Script: Exit script (exit)
+        MenuSection->>WinGetSection: Jump to :winget (goto winget)
+        Note over WinGetSection: Perform WinGet task...
+        WinGetSection->>Script: Task complete / Check errorlevel / More goto
+    else option == 6
+        MenuSection->>StopSection: Jump to :stop (goto stop)
+        Note over StopSection: Display exit message...
+        StopSection->>Script: Exit script (exit)
     else Invalid option
-        Menu Section->>Menu Section: Display error (echo)
-        Menu Section->>Menu Section: Wait for pause (pause)
-        Menu Section->>Welcome Section: Jump back to :welcome (goto welcome)
-        Note over Welcome Section: Redisplay ASCII art and menu 
+        MenuSection->>MenuSection: Display error (echo)
+        MenuSection->>MenuSection: Wait for pause (pause)
+        MenuSection->>WelcomeSection: Jump back to :welcome (goto welcome)
+        Note over WelcomeSection: Redisplay ASCII art and menu
     end
 
 ```
